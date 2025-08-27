@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zxx">
+<head>
+<!-- head: html 문서의 메타데이터(문서에 대한 정보)를 정의하는 영역 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Site</title>
+  <!-- title: 문서의 제목, 반드시 1개 사용해 지정해야 함 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <!--Font Awesome 아이콘 라이브러리 불러오기-->
+
+  <link rel="stylesheet" href="style.css">
+  <!--외부 CSS파일 HTML 문서에 적용시키기-->
+</head>
+
+<body>
+<!-- body: 웹 브라우저에 노출되는 내용을 작성하는 영역 -->
+  <header>
+  <!--header: 시멘틱 태그, 페이지의 헤더 영역, 보통 페이지 상단(머리말)을 의미-->
+    <div class="container">
+      <!--div.container: 전체 레이아웃을 묶는 컨테이너, 안쪽 요소들의 폭과 정렬을 제어함-->
+      <h1>
+        <button class="logo">SW</button>
+      </h1>
+      <nav>
+      <!--nav: 시멘틱 태그, 사이트의 주요 링크들을 모아둘때 씀(메뉴, 목차 등)-->
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#idea">IdeaBoard</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <!--앵커 태그라 불림, 클릭하면 같은 페이지 안의 id동일값 위치로 이동한다-->
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+  <!--시멘틱 태그, 문서에서 가장 핵심적인 콘텐츠 영역, 문서마다 한번만 쓰는게 원칙-->
+    <div class="container">
+      <h4>Welcome</h4>
+      <h2><span></span></h2>  
+      <!--span: 인라인요소를 그룹으로 묶을 때 사용, 텍스트의 일부분에 스타일이나 스크립트 적용하기 위해 사용-->
+      <a href="assets/자기소개서.hwp" target="_blank" class="download">DOWNLOAD CV</a>
+      <button class="mouse"><i class="fa-solid fa-computer-mouse"></i></button>
+    </div>
+  </main>
+
+  <section id="about" class="about">
+  <!--section: 시맨틱 태그, 논리적으로 관련 있는 내용 영역을 구분-->
+    <div class="container">
+      <div class="title">
+        <h4>Who Am I</h4>
+        <br>
+        <h2>About Me</h2>
+      </div>
+      <div class="about-self">
+        <div class="left">
+          <img src="images/화면 캡처 2025-08-24 160815.jpg" alt="me alone">
+          <!-- alt: 이미지가 보이지 않을 때 대신 보여줄 텍스트, 접근성도 up-->
+        </div>
+        <div class="right">
+          <h3>Hello, I'm <strong>Lee Seon Woo</strong></h3>
+          <p>Hello, I'm Lee Seon Woo 23years old, a sophomore in Computer Engineering at Hongik University.<br>  
+          My motto is, Nothing happens if I stay still. I believe growth comes from taking action, even if I'm not fully prepared. Through challenges and mistakes, I’ve learned to stay persistent and proactive. I aim to keep learning, improving my skills, and creating meaningful work as a developer.</p>
+          <div class="social">
+            <a href="https://www.instagram.com/seon_u00/"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://github.com/Seony777"><i class="fa-brands fa-github"></i></a>
+            <!-- 클릭 가능한 영역: 아이콘, 아이콘 누르면 링크로 이동 -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id= "features" class="do">
+    <div class="container">
+      <div class="title">
+        <h4>Features</h4>
+        <h2>What I Do</h2>
+      </div>
+      
+      <div class="do-me">
+        <div class="do-inner">
+          <div class="icon">
+            <i class="fa-brands fa-html5"></i>
+          </div>
+          <div class="content">
+            <h3>HTML5</h3>
+            <p>하이퍼 텍스트 마크업 언어(Hyper Text Markup Language, HTML)는 웹 브라우저에 표시되도록 설계된 표준 마크업 언어다. 또한, HTML은 제목, 단락, 목록 등과 같은 본문을 위한 구조적 의미를 나타내는 것뿐만 아니라 링크, 인용과 그 밖의 항목으로 구조적 문서를 만들 수 있는 방법을 제공한다. 즉, 브라우저를 통해 화면에 '컨텐츠를 출력할 방법을 지정'한다.</p>
+          </div>
+        </div>
+
+        <div class="do-inner">
+          <div class="icon">
+            <i class="fa-brands fa-css3-alt"></i>
+          </div>
+          <div class="content">
+            <h3>CSS</h3>
+            <p>종속형 시트 또는 캐스케이딩 스타일 시트(Cascading Style Sheets)는 마크업 언어가 실제 표시되는 방법을 기술하는 스타일 언어(영어: style sheet language or style language)로, HTML과 XHTML에 주로 쓰이며, XML에서도 사용할 수 있다. W3C의 표준이고, 페이지 레이아웃과 스타일을 정의할 때의 자유도가 높다. 기본 파일명은 style.css이다.</p>
+          </div>
+        </div>
+
+        <div class="do-inner">
+          <div class="icon">
+            <i class="fa-brands fa-js"></i>
+          </div>
+          <div class="content">
+            <h3>JavaScript</h3>
+            <p>자바스크립트(JavaScript)는 객체 기반의 스크립트 프로그래밍 언어이다. 이 언어는 웹 브라우저 내에서 주로 사용되며, 다른 응용 프로그램의 내장 객체에도 접근할 수 있는 기능을 가지고 있다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="bg"></div>
+  <!-- 배경에 이미지를 넣기 위한 요소 -->
+
+  <section id="idea" class="idea">
+    <div class="container">
+      <div class="title">
+        <h4>IDEA</h4>
+        <h2>Idea Board</h2>
+      </div>
+      <div class="idea-me">
+        <div class="idea-inner">
+          <img src="/my_site/images/BUILD_ON.jpg" alt="샘플이미지">
+          <strong>BUILD ON</strong>
+          <h3>다른사람의 아이디어에 본인의 아이디어를 추가하며 아이디어를 발전시키는 사이트</h3>
+        </div>
+        
+        <div class="idea-inner">
+          <img src="/my_site/images/SITTING_POSTURE.png" alt="샘플이미지">
+          <strong>HEALTH</strong>
+          <h3>신체 불균형 교정 앱</h3>
+        </div>
+
+        <div class="idea-inner">
+          <img src="/my_site/images/POLITICS.jpg" alt="샘플이미지">
+          <strong>POLITICS</strong>
+          <h3>편향되지 않은 사실기반 정치관련 뉴스 사이트</h3>
+        </div>
+
+        <div class="idea-inner">
+          <img src="/my_site/images/INTERVIEW.png" alt="샘플이미지">
+          <strong>INTERVEIW</strong>
+          <h3>면접 시뮬레이션 사이트</h3>
+        </div>
+
+        <div class="idea-inner">
+          <img src="/my_site/images/LIFE.jpg" alt="샘플이미지">
+          <strong>LIFE</strong>
+          <h3>지역별 혼잡도 앱</h3>
+        </div>
+
+        <div class="idea-inner">
+          <img src="/my_site/images/COLLEGE.jpg" alt="샘플이미지">
+          <strong>COLLEGE</strong>
+          <h3>대학 학사일정 및 공지사항 총정리 사이트</h3>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="title">
+        <h4>CONTACT</h4>
+        <h2>Contact With Me</h2>
+      </div>
+      <div class="contact-me">
+        <div class="left">
+          <div class="left-inner">
+            <div class="icon">
+              <i class="fa-solid fa-phone-volume"></i>
+            </div>
+            <div class="info-text">
+              <h3>phone</h3>
+              <p>010-5451-4250</p>
+            </div>
+          </div>
+
+          <div class="left-inner">
+            <div class="icon">
+              <i class="fa-solid fa-envelope-open-text"></i>
+            </div>
+            <div class="info-text">
+              <h3>email</h3>
+              <p>addiolsw1@gmail.com</p>
+            </div>
+          </div>
+
+          <div class="left-inner">
+            <div class="icon">
+              <i class="fa-solid fa-location-crosshairs"></i>
+            </div>
+            <div class="info-text">
+              <h3>address</h3>
+              <p>Mokdongseo-ro70, Yangcheon-gu, Seoul, Republic of Korea</p>
+            </div>
+          </div>
+        </div>
+        <div class="right">
+          <form action="#" method="get">
+          <!-- form: 폼 양식을 의미, 폼을 구성하는 태그는 모두 form 태그 안에 작성 / action: 사용자에게 입력받은 값을 전송할 서버의 url / method: 송신방식-->
+            <div class="right-inner">
+              <label for="name">name</label>
+              <!-- label: form태그 안 상호작용 요소에 이름 붙일 때 사용 -->
+              <input type="text" id="name" name="name">
+              <!-- label태그의 for값과 상호작용 요소의 id값을 같게하여 연결, 라벨 클릭 시 input에 포커스 -->
+            </div>
+
+            <div class="right-inner">
+              <label for="email">email</label>
+              <input type="text" id="email" name="email">
+            </div>
+
+            <div class="right-inner">
+              <label for="message">message</label>
+              <textarea id="message"></textarea>
+            </div>
+            <button type="submit">send</button>
+          </form>
+          
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <script src="script.js"></script>
+  <!-- 외부 js파일을 불러와 동작을 추가, 내부/외부 스크립트 모두 항상 body태그의 종료 태그 바로 전에 사용, js는 당장 보여질 필요가 없고 따라서 로딩시간도 줄인다. -->
+</body>
+</html>

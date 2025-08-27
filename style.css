@@ -1,0 +1,510 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Varela+Round&display=swap');
+/* 외부폰트(구글 폰트)를 불러옴 */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+/* 전체요소(하위태그까지)에 공통으로 적용하는 초기화 스타일, 기본 여백제거, 거의 필수 */
+
+html{
+  scroll-padding-top: 80px;
+}
+/* 스크롤 이동시 header에 내용이 가려지는 문제를 방지하기 위해 스크롤 위치 보정 */
+
+li{
+  list-style: none;
+}
+.container{
+  width:1140px;
+  margin:0 auto;
+}
+/* 
+웹페이지의 기본 그리드/레이아웃 틀
+  - width: 1140px는 자주 쓰이는 기본값 중 하나
+  - margin: 0 auto : 가운데 정렬 효과
+*/
+
+header{
+  position:fixed;
+  background-color:black;
+  top: 0px;
+  z-index: 1;
+  width:100%;
+  padding:1rem;
+}
+/* 
+상단에 헤더 고정
+- 스크롤 시 겹침 방지를 위해 z-index:1
+*/
+
+header .container{
+  display:flex;
+  justify-content: space-between;
+  /* 주축 기준 양끝 아이템 끝에 붙이고 나머지 여백 균등히 분배 */
+  align-items: center;
+  /* 교차축 기준 가운데 정렬 */
+  width:100%;
+}
+
+
+header nav ul{
+  display:flex;
+}
+
+header nav ul li{
+  padding:10px;
+}
+
+header button, header a{
+  border: 0;
+  background:transparent; /* 배경 투명하게 */
+  cursor:pointer;
+  color:white;
+  text-decoration:none; /* a태그 밑줄제거 */
+  
+}
+
+header h1 button, header a{
+  font-size: 2rem;
+  font-family: "Varela Round", sans-serif;
+  font-weight: bold;
+  
+}
+
+header nav ul li a{
+  font-size: 1.2rem;
+  
+}
+
+main{
+  width: 100%;
+  height:100vh; /* vh: veiwport height */
+  color:white;
+  
+  background:linear-gradient(rgba(0,0,0,0.8),rgba(0,0,0,0.8)),url("/my_site/images/화면\ 캡처\ 2025-08-24\ 164057.jpg") center center;
+  background-size: cover;
+  /* 
+  메인파트 배경
+    - linear-gradient: 선형 그라디언트, 위->아래 방향으로 반투명한 검정색
+    - url: 배경이미지 파일 경로
+    - center center: 이미지를 가로세로 가운데 정렬
+    - background-size: cover : 비율을 유지하며 요소의 크기를  꽉 채움(넘치면 잘림)
+  */
+
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  /* container가 main 안에서 정확히 가로/세로 정중앙에 배치 */
+  text-align: center; 
+  /* 텍스트와 인라인 요소를 부모기준으로 가운데 정렬(js로 타이핑되는 문자열 때문) */
+  position: relative; /* 하위 요소의 absolute 기준점이 됨 */
+}
+
+main .container{
+  display:flex;
+  flex-direction: column;
+  align-items: center;
+  gap:1rem; /* 아이템 사이 간격, margin보다 훨씬 깔끔하고 편함 */
+}
+/*
+요즘 추세
+  - 요소 내부 정렬/간격은 flex/gird + padding과 gap
+  - 요소와 바깥 영역 간의 거리는 margin
+*/
+
+main h4{
+  font-size:2rem;
+  
+}
+main h2{
+  font-size:3.5rem;
+  margin:2rem 0;
+  letter-spacing: 3px;
+  font-family: "Varela Round", sans-serif;
+}
+
+main a.download{
+  background-color: transparent;
+  border:3px solid white;
+  border-radius: 20px;  /* border의 곡선 */
+  padding:1rem 2rem;
+  margin-top:8rem; /* 특정 요소만 더 떨어뜨리기 위해 */
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  text-decoration: none;
+}
+
+main button.mouse{
+  background-color:transparent;
+  border:none;
+  color:white;
+  font-size:2rem;
+  
+  position:absolute;
+  bottom:4.5rem;
+  /* main 기준 하단에 고정 */
+  left:50%;
+  transform:translateX(-50%);
+  /* 정중앙 보정 */
+
+  animation:upDown 1s ease-in-out infinite;
+  cursor:pointer;
+  /* 위아래 반복 애니메이션 */
+}
+@keyframes upDown{
+  0%{
+    transform: translate(-50%, 0);
+  }
+  50%{
+    transform: translate(-50%,-20px);
+  }
+  100%{
+    transform: translate(-50%,0);
+  }
+}
+/*
+- transform: 변형된 결과만 보임
+- transform + transition : 값이 바뀔 때 부드럽게 변화
+- transform + animation: 시간에 따라 계속 변하는 과정 보임
+*/
+
+
+main h2 span::after{
+  content:"";
+  height:40px;
+  width:3px;
+  background-color:#fff;
+  display:inline-block;
+  /* inline처럼 한 줄에 배치되지만 block처럼 크기조정이 가능함 */
+  animation:blink .7s ease-in-out infinite;
+}
+@keyframes blink{
+  0%{
+    opacity:1; /* opacity: 투명도 */
+  }
+  100%{
+    opacity:0;
+  }
+}
+/* 타이핑 커서 효과 */
+
+section{
+  font-family: "poppins",sans-serif;
+  padding:5rem 0;
+}
+section:nth-child(2n){  /* 짝수 번째 section만 선택 */
+  background-color: #f8f8f8;
+}
+section .title{
+  margin-bottom:3rem;
+}
+section .title h4{
+  font-size: 1.35rem;
+  color:#ed4848;
+  position:relative;
+}
+section .title h2{
+  font-size: 3.5rem;
+}
+section .title p{
+  font-size:1.15rem;
+}
+
+section .about-self{
+  display:flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+section .about-self .left{
+  flex: 1 1 0;
+  min-width:0;
+}
+/*
+flex-grow:1 : 남는 공간이 있으면 이 요소가 같은 비율로 나눠 가짐
+flex-shrink:1 : 공간이 부족하면 이 요소도 줄어들 수 있음
+flex-basis:0 : 기본크기(초기너비)를 0으로 잡음
+min-width:0 : 컨테이너를 넘치는 현상 방지를 위해 '요소가 줄어들 수 있게 해주는 장치', 이게 없으면 최소너비를 확보하려해서 줄어들지 않음
+*/
+
+section .about-self .left img{
+  display: block;
+  width:100%;
+  height:auto;  /* 세로는 비율 유지하면서 반응형으로 자동계산 */
+}
+section .about-self .right{
+  flex: 1 1 0;
+  min-width:0;
+  padding-inline: 2rem;
+}
+
+section .about-self .right h3{
+  font-size: 2.25rem;
+  margin-bottom:1rem;
+}
+section .about-self .right h3 strong{
+  color:#ed4848;
+}
+section .about-self .right p{
+  font-size: 1.5rem;
+  margin:1rem 0;
+}
+section .about-self .right .social a, .social a:visited, .social a:link{
+  font-size:2.5rem;
+  margin-right:0.2rem;
+  color:#333;
+  text-decoration: none;
+}
+
+section .do-me{
+  display:flex;
+  gap:40px;
+  
+}
+
+section .do-me .do-inner{
+  background-color: #fff;
+  border:1px solid red;
+  width:30%;
+  padding:2rem;
+  cursor:pointer;
+  flex:1 1 0; 
+  /* flex-basis가 0이기에 부모의 크기가 남는공간이 되고 동일한 비율로 부모의 크기를 나눠가지는 것 */
+  min-width:0;
+}
+
+
+section .do-me .do-inner .icon i{
+  color:darkkhaki;
+  font-size: 2.5rem;
+}
+
+section .do-me .do-inner .content h3{
+  font-size: 2rem;
+  margin:1rem 0;
+}
+
+section .do-me .do-inner .content p{
+  font-size:1rem;
+  word-break: break-all;
+}
+
+section .do-me .do-inner:hover{
+  background-color:darkkhaki;
+  color:white;
+}
+
+section .do-me .do-inner:hover i{
+  color:white;
+}
+
+.bg{
+  background: url('./images/background.jpg') center center;
+  background-size:cover;
+  background-attachment: fixed; 
+  /* 배경이미지가 뷰포트에 고정됨, 배경은 안 움직이고 내용만 지나가는 효과 */
+  height: 650px;
+  /* div는 블록요소라 알아서 width:100% 됨 */
+}
+
+section .idea-me{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  /* 열과 행을 3,2개 만들고 각각 동일한 비율(fr: 남은 공간의 비율) */
+  gap: 2rem;
+  width:100%;
+}
+
+
+section.idea .idea-inner{
+  padding: 1rem 1rem 1.5rem 1rem;
+  background-color: #f8f8f8;
+  border:1px solid #ccc;
+  margin-bottom: 3rem;
+}
+
+section.idea .idea-inner strong{
+  color:#ff6a6a;
+  margin:0.5rem 0;
+  display:block;
+}
+
+section.idea .idea-inner h3{
+  font-size:1.75rem;
+}
+
+section.idea .idea-inner img{
+  width:100%;
+  height:180px; 
+  object-fit: cover; 
+  /* 이미지나 비디오를 주어진 박스영역에 어떻게 채울지 결정, 비율은 유지하면서 넘치는 부분은 잘라버림 */
+  display:block; 
+  /* img태그가 기본적으로 인라인 요소라 baseline 때문에 여백이 생김, block으로 바꿔주면 여백 사라지고 이미지가 박스를 꽉 채움*/
+}
+
+section.contact .contact-me{
+  display:flex;
+  gap:3rem;
+  align-items: flex-start;
+}
+
+section.contact .left{
+  width:30%;
+}
+
+section.contact .right{
+  border:1px solid #ccc;
+  width:65%;
+  margin-bottom: 2rem;
+  padding: 1rem;
+}
+
+section.contact .contact-me .left .left-inner{
+  border:1px solid #ccc;
+  padding:1rem;
+  display:flex;
+  align-items:center;
+  margin-bottom: 1.25rem;
+}
+
+section.contact .left i{
+  margin-right:2rem;
+  font-size: 2rem;
+}
+
+section.contact .right .right-inner{
+  margin-bottom:1.25rem;
+}
+
+section.contact .right .right-inner label{
+  display:block;
+  margin-bottom: 0.85rem;
+}
+
+section.contact .right input{
+  padding:0.625rem;
+  width:100%;
+  outline:none; /* 포커스 시 기본 파란 외곽선 제거 */
+  border:1px solid #ccc;
+  border-radius:10px;
+}
+
+section.contact .right input:focus{
+  border:1px solid #719ECE;
+  box-shadow: 0 0 10px #719ECE;
+}
+
+section.contact .right textarea{
+  height:300px;
+  width:100%;
+  resize:none;
+  border:1px solid #ccc;
+  border-radius:10px;
+  outline:none;
+  padding:0.625rem;
+}
+
+section.contact .right textarea:focus{
+  border:1px solid #719ECE;
+  box-shadow: 0 0 10px #719ECE;
+}
+
+section.contact .contact-me .right button{
+  width:100%;
+  padding:1rem;
+  background-color: #f78b00;
+  border:none;
+  color:white;
+}
+
+header.active{
+  background-color: black;
+  animation: fadeIn 0.5s ease-in-out;
+}
+@keyframes fadeIn{
+  from{opacity: 0;}
+  to{opacity: 1;}
+}
+
+
+/* 1200px 초과: 내 코드(기본값) */
+
+/* 1200px 이하: 컨테이너만 가변폭 */
+@media (max-width:1200px){
+  .container{ width:92vw; }
+}
+
+/* 992px 이하: 2열 레이아웃/스택 전환 + 패럴랙스 해제 */
+@media (max-width:992px){
+  header .container{ flex-wrap:wrap; gap:.5rem; }
+  header nav ul{ 
+    flex-wrap:wrap; /* wrap으로 변경하여 줄바꿈 허용 */
+    justify-content:center; 
+    gap:.25rem .5rem; 
+  }
+
+  /* About/Contact: 좌우 → 상하 */
+  section .about-self,
+  section.contact .contact-me{ 
+    flex-direction:column; 
+    gap:1.25rem;
+   }
+  section .about-self .right,
+  section.contact .left,
+  section.contact .right{ 
+    width:100%; 
+    padding-inline:0; /* 좌우 패딩을 동시에 제거 */
+    margin:0;
+   }
+
+  /* Features/Idea: 3 → 2열 */
+  section .do-me{ 
+    display:grid; 
+    grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; }
+  section .do-me .do-inner{ width:auto; }
+  section .idea-me{ 
+    grid-template-columns:repeat(2,minmax(0,1fr)); 
+    gap:1.25rem; }
+
+  /* 모바일 패럴랙스 이슈 회피: 모바일에선 background-attachment: fixed가 잘 작동 안된다고 함 */
+  .bg{ 
+    background-attachment:scroll; 
+    height:520px; 
+  }
+}
+
+/* 600px 이하: 1열 + 폰트/버튼 축소 */
+@media (max-width:600px){
+  section{ padding:3.25rem 0; }
+  section .title{ margin-bottom:2rem; }
+  section .title h2{ font-size:2.2rem; }
+  main h2{ 
+    font-size:2.1rem; 
+    margin:1rem 0; 
+  }
+  main a.download{ 
+    padding:.7rem 1.1rem; 
+    border-width:2px; 
+    margin-top:2.25rem;
+   }
+  main button.mouse{ 
+    font-size:1.4rem; 
+    bottom:2rem;
+   }
+
+  /* 카드/그리드: 1열 */
+  section .do-me,
+  section .idea-me{ 
+    grid-template-columns:1fr;
+    gap:1rem; 
+  }
+
+  /* 본문 살짝 축소 */
+  section .about-self .right h3{ font-size:1.5rem; }
+  section .about-self .right p{ font-size:1.05rem; }
+
+  .bg{ height:360px; }
+}
